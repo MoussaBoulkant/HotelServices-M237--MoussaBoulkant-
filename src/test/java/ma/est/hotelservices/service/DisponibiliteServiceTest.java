@@ -1,5 +1,6 @@
 package ma.est.hotelservices.service;
 
+import static ma.est.hotelservices.DonneesDeTest.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -94,8 +95,8 @@ class DisponibiliteServiceTest {
     @Test
     void arriveeOuDepartNulDoitEtreRefuse() {
         // Arrange
-        Demande sansArrivee = new Demande(null, LocalDate.of(2027, 6, 10), 2);
-        Demande sansDepart = new Demande(LocalDate.of(2027, 6, 8), null, 2);
+        Demande sansArrivee = new Demande(null, LocalDate.of(ANNEE, 6, 10), 2);
+        Demande sansDepart = new Demande(LocalDate.of(ANNEE, 6, 8), null, 2);
 
         // Act + Assert
         assertAll(
@@ -134,13 +135,13 @@ class DisponibiliteServiceTest {
     }
 
     private Demande demande(int jourArrivee, int jourDepart, int personnes) {
-        return new Demande(LocalDate.of(2027, 6, jourArrivee),
-                LocalDate.of(2027, 6, jourDepart), personnes);
+        return new Demande(LocalDate.of(ANNEE, 6, jourArrivee),
+                LocalDate.of(ANNEE, 6, jourDepart), personnes);
     }
 
     private Reservation reservation(int jourArrivee, int jourDepart) {
         return new Reservation("R01", "C01", "CH101",
-                LocalDate.of(2027, 6, jourArrivee),
-                LocalDate.of(2027, 6, jourDepart));
+                LocalDate.of(ANNEE, 6, jourArrivee),
+                LocalDate.of(ANNEE, 6, jourDepart));
     }
 }

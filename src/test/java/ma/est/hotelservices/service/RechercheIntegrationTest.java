@@ -1,5 +1,6 @@
 package ma.est.hotelservices.service;
 
+import static ma.est.hotelservices.DonneesDeTest.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -32,7 +33,7 @@ class RechercheIntegrationTest {
                 new Chambre("CH101", 2),
                 new Chambre("CH102", 4),
                 new Chambre("CH103", 2));
-        Demande sejourC01 = new Demande(LocalDate.of(2027, 8, 1), LocalDate.of(2027, 8, 5), 2);
+        Demande sejourC01 = new Demande(LocalDate.of(ANNEE, 8, 1), LocalDate.of(ANNEE, 8, 5), 2);
         reservationC01 = reservationService.reserver(catalogue.get(0), sejourC01, "C01");
     }
 
@@ -43,8 +44,8 @@ class RechercheIntegrationTest {
     @Test
     void rechercheExclutChambreReservee_etFiltreParCapacite() {
         assertNotNull(reservationC01);
-        Demande pour2 = new Demande(LocalDate.of(2027, 8, 2), LocalDate.of(2027, 8, 4), 2);
-        Demande pour3 = new Demande(LocalDate.of(2027, 8, 2), LocalDate.of(2027, 8, 4), 3);
+        Demande pour2 = new Demande(LocalDate.of(ANNEE, 8, 2), LocalDate.of(ANNEE, 8, 4), 2);
+        Demande pour3 = new Demande(LocalDate.of(ANNEE, 8, 2), LocalDate.of(ANNEE, 8, 4), 3);
 
         List<Chambre> dispo2 = recherche.rechercher(
                 catalogue, pour2, reservationService.getReservations(), dispo);
@@ -58,7 +59,7 @@ class RechercheIntegrationTest {
     @Test
     void annulationReintegreLaChambreDansLaRecherche() {
         assertNotNull(reservationC01);
-        Demande pour2 = new Demande(LocalDate.of(2027, 8, 2), LocalDate.of(2027, 8, 4), 2);
+        Demande pour2 = new Demande(LocalDate.of(ANNEE, 8, 2), LocalDate.of(ANNEE, 8, 4), 2);
 
         boolean annulee = reservationService.annuler(reservationC01.getId(), "C01", false);
         List<Chambre> resultat = recherche.rechercher(

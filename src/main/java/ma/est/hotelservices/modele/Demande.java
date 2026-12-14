@@ -8,20 +8,42 @@ public class Demande {
     private final LocalDate depart;
     private final int nombrePersonnes;
 
+    /**
+     * Crée une demande de séjour.
+     *
+     * @param arrivee la date d'arrivée
+     * @param depart la date de départ
+     * @param nombrePersonnes le nombre de personnes à loger
+     */
     public Demande(LocalDate arrivee, LocalDate depart, int nombrePersonnes) {
         this.arrivee = arrivee;
         this.depart = depart;
         this.nombrePersonnes = nombrePersonnes;
     }
 
+    /**
+     * Retourne la date d'arrivée.
+     *
+     * @return la date d'arrivée
+     */
     public LocalDate getArrivee() {
         return arrivee;
     }
 
+    /**
+     * Retourne la date de départ.
+     *
+     * @return la date de départ
+     */
     public LocalDate getDepart() {
         return depart;
     }
 
+    /**
+     * Retourne le nombre de personnes.
+     *
+     * @return le nombre de personnes à loger
+     */
     public int getNombrePersonnes() {
         return nombrePersonnes;
     }

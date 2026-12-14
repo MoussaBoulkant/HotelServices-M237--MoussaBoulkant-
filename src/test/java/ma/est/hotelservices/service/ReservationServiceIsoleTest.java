@@ -1,5 +1,6 @@
 package ma.est.hotelservices.service;
 
+import static ma.est.hotelservices.DonneesDeTest.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -41,7 +42,7 @@ class ReservationServiceIsoleTest {
     @Test
     void reservationReussie_declencheUneNotification() {
         Chambre ch101 = new Chambre("CH101", 2);
-        Demande demande = new Demande(LocalDate.of(2027, 6, 8), LocalDate.of(2027, 6, 12), 2);
+        Demande demande = new Demande(LocalDate.of(ANNEE, 6, 8), LocalDate.of(ANNEE, 6, 12), 2);
         when(mockDispo.disponible(eq(ch101), eq(demande), anyList())).thenReturn(true);
 
         Reservation r = reservationService.reserver(ch101, demande, "C01");
@@ -53,7 +54,7 @@ class ReservationServiceIsoleTest {
     @Test
     void reservationRefusee_neDeclencheAucuneNotification() {
         Chambre ch101 = new Chambre("CH101", 2);
-        Demande demande = new Demande(LocalDate.of(2027, 6, 8), LocalDate.of(2027, 6, 12), 2);
+        Demande demande = new Demande(LocalDate.of(ANNEE, 6, 8), LocalDate.of(ANNEE, 6, 12), 2);
         when(mockDispo.disponible(eq(ch101), eq(demande), anyList())).thenReturn(false);
 
         Reservation r = reservationService.reserver(ch101, demande, "C01");
@@ -66,9 +67,10 @@ class ReservationServiceIsoleTest {
     @Test
     void annulationReussie_declencheNotificationAnnulation() {
         Chambre ch101 = new Chambre("CH101", 2);
-        Demande demande = new Demande(LocalDate.of(2027, 6, 8), LocalDate.of(2027, 6, 12), 2);
+        Demande demande = new Demande(LocalDate.of(ANNEE, 6, 8), LocalDate.of(ANNEE, 6, 12), 2);
         when(mockDispo.disponible(eq(ch101), eq(demande), anyList())).thenReturn(true);
         Reservation initiale = reservationService.reserver(ch101, demande, "C01");
+        assertNotNull(initiale);
         String idReservation = initiale.getId();
 
         boolean annulee = reservationService.annuler(idReservation, "C01", false);
