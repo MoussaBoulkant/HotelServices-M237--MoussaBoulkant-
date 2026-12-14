@@ -1,5 +1,6 @@
 package ma.est.hotelservices.service;
 
+import static ma.est.hotelservices.DonneesDeTest.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -82,6 +83,7 @@ class ReservationServiceTest {
     @Test
     void proprietaireDoitPouvoirConsulterSaReservation() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        assertNotNull(reservation);
 
         Reservation resultat = service.consulter(reservation.getId(), "C01", false);
 
@@ -92,6 +94,7 @@ class ReservationServiceTest {
     void autreClientNeDoitPasPouvoirConsulterLaReservation() {
         // Arrange
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        assertNotNull(reservation);
 
         // Act
         Reservation resultat = service.consulter(reservation.getId(), "C02", false);
@@ -104,6 +107,7 @@ class ReservationServiceTest {
     void receptionDoitPouvoirConsulterLaReservationDunClient() {
         // Arrange
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        assertNotNull(reservation);
 
         // Act
         Reservation resultat = service.consulter(reservation.getId(), "REC01", true);
@@ -122,12 +126,27 @@ class ReservationServiceTest {
         assertNull(service.consulter("R99", "C01", false));
     }
 
+    @Test
+    void consultationAvecUnIdentifiantEquivalentMaisDistinctDoitTrouverLaReservation() {
+        // Arrange
+        Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        assertNotNull(reservation);
+        String idEquivalent = new String(reservation.getId());
+
+        // Act
+        Reservation resultat = service.consulter(idEquivalent, "C01", false);
+
+        // Assert
+        assertSame(reservation, resultat);
+    }
+
     // ---------- annuler() ----------
 
     @Test
     void proprietaireDoitPouvoirAnnulerSaReservation() {
         // Arrange
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        assertNotNull(reservation);
 
         // Act
         boolean resultat = service.annuler(reservation.getId(), "C01", false);
@@ -144,6 +163,7 @@ class ReservationServiceTest {
     void receptionDoitPouvoirAnnulerLaReservationDunClient() {
         // Arrange
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        assertNotNull(reservation);
 
         // Act
         boolean resultat = service.annuler(reservation.getId(), "REC01", true);
@@ -156,6 +176,7 @@ class ReservationServiceTest {
     void doubleAnnulationDoitEtreRefuseeSansNouvelleNotification() {
         // Arrange
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        assertNotNull(reservation);
         service.annuler(reservation.getId(), "C01", false);
         int notificationsApresPremiereAnnulation =
                 notificationService.getNotifications().size();
@@ -177,6 +198,7 @@ class ReservationServiceTest {
     @Test
     void clientNeDoitPasAnnulerLaReservationDunAutreClient() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        assertNotNull(reservation);
 
         boolean resultat = service.annuler(reservation.getId(), "C02", false);
 
@@ -186,7 +208,7 @@ class ReservationServiceTest {
     }
 
     private Demande demande(int jourArrivee, int jourDepart, int personnes) {
-        return new Demande(LocalDate.of(2027, 6, jourArrivee),
-                LocalDate.of(2027, 6, jourDepart), personnes);
+        return new Demande(LocalDate.of(ANNEE, 6, jourArrivee),
+                LocalDate.of(ANNEE, 6, jourDepart), personnes);
     }
 }

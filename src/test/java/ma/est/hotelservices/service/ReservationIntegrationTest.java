@@ -1,5 +1,6 @@
 package ma.est.hotelservices.service;
 
+import static ma.est.hotelservices.DonneesDeTest.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -31,8 +32,8 @@ class ReservationIntegrationTest {
     @Test
     void conflitEntreDeuxClients_bloqueLaSecondeReservation() {
         Chambre ch101 = new Chambre("CH101", 2);
-        Demande demandeC01 = new Demande(LocalDate.of(2027, 7, 10), LocalDate.of(2027, 7, 15), 2);
-        Demande demandeC02 = new Demande(LocalDate.of(2027, 7, 12), LocalDate.of(2027, 7, 14), 2);
+        Demande demandeC01 = new Demande(LocalDate.of(ANNEE, 7, 10), LocalDate.of(ANNEE, 7, 15), 2);
+        Demande demandeC02 = new Demande(LocalDate.of(ANNEE, 7, 12), LocalDate.of(ANNEE, 7, 14), 2);
 
         Reservation r1 = reservationService.reserver(ch101, demandeC01, "C01");
         Reservation r2 = reservationService.reserver(ch101, demandeC02, "C02");
@@ -46,9 +47,10 @@ class ReservationIntegrationTest {
     @Test
     void annulationLibereLaChambre_pourUnAutreClient() {
         Chambre ch101 = new Chambre("CH101", 2);
-        Demande demandeC01 = new Demande(LocalDate.of(2027, 7, 10), LocalDate.of(2027, 7, 15), 2);
-        Demande demandeC02 = new Demande(LocalDate.of(2027, 7, 12), LocalDate.of(2027, 7, 14), 2);
+        Demande demandeC01 = new Demande(LocalDate.of(ANNEE, 7, 10), LocalDate.of(ANNEE, 7, 15), 2);
+        Demande demandeC02 = new Demande(LocalDate.of(ANNEE, 7, 12), LocalDate.of(ANNEE, 7, 14), 2);
         Reservation r1 = reservationService.reserver(ch101, demandeC01, "C01");
+        assertNotNull(r1);
         assertNull(reservationService.reserver(ch101, demandeC02, "C02"));
         assertTrue(reservationService.annuler(r1.getId(), "C01", false));
 
@@ -67,8 +69,8 @@ class ReservationIntegrationTest {
     void consultationClient_filtreUniquementSesReservations() {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 2);
-        Demande periode1 = new Demande(LocalDate.of(2027, 7, 1), LocalDate.of(2027, 7, 5), 2);
-        Demande periode2 = new Demande(LocalDate.of(2027, 7, 10), LocalDate.of(2027, 7, 15), 2);
+        Demande periode1 = new Demande(LocalDate.of(ANNEE, 7, 1), LocalDate.of(ANNEE, 7, 5), 2);
+        Demande periode2 = new Demande(LocalDate.of(ANNEE, 7, 10), LocalDate.of(ANNEE, 7, 15), 2);
 
         Reservation c01a = reservationService.reserver(ch101, periode1, "C01");
         Reservation c01b = reservationService.reserver(ch101, periode2, "C01");

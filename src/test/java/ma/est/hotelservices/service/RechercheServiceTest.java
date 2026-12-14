@@ -1,5 +1,6 @@
 package ma.est.hotelservices.service;
 
+import static ma.est.hotelservices.DonneesDeTest.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -21,9 +22,9 @@ class RechercheServiceTest {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 4);
         Reservation reservation = new Reservation("R01", "C01", "CH101",
-                LocalDate.of(2027, 6, 5), LocalDate.of(2027, 6, 10));
-        Demande demande = new Demande(LocalDate.of(2027, 6, 8),
-                LocalDate.of(2027, 6, 12), 2);
+                LocalDate.of(ANNEE, 6, 5), LocalDate.of(ANNEE, 6, 10));
+        Demande demande = new Demande(LocalDate.of(ANNEE, 6, 8),
+                LocalDate.of(ANNEE, 6, 12), 2);
 
         List<Chambre> resultat = service.rechercher(List.of(ch101, ch102),
                 demande, List.of(reservation), disponibiliteService);
@@ -34,8 +35,8 @@ class RechercheServiceTest {
 
     @Test
     void listeDeChambresAbsenteDoitRetournerUneListeVide() {
-        Demande demande = new Demande(LocalDate.of(2027, 6, 8),
-                LocalDate.of(2027, 6, 12), 2);
+        Demande demande = new Demande(LocalDate.of(ANNEE, 6, 8),
+                LocalDate.of(ANNEE, 6, 12), 2);
 
         List<Chambre> resultat = service.rechercher(null, demande,
                 List.of(), disponibiliteService);
@@ -48,8 +49,8 @@ class RechercheServiceTest {
     void disponibiliteServiceNulDoitRetournerUneListeVide() {
         // Arrange
         Chambre ch101 = new Chambre("CH101", 2);
-        Demande demande = new Demande(LocalDate.of(2027, 6, 8),
-                LocalDate.of(2027, 6, 12), 2);
+        Demande demande = new Demande(LocalDate.of(ANNEE, 6, 8),
+                LocalDate.of(ANNEE, 6, 12), 2);
 
         // Act
         List<Chambre> resultat = service.rechercher(List.of(ch101), demande,

@@ -1,5 +1,6 @@
 package ma.est.hotelservices.service;
 
+import static ma.est.hotelservices.DonneesDeTest.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -31,7 +32,7 @@ class RechercheServiceIsoleTest {
     void seuleLaChambreSansConflitEstRetournee() {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 4);
-        Demande demande = new Demande(LocalDate.of(2027, 6, 8), LocalDate.of(2027, 6, 12), 2);
+        Demande demande = new Demande(LocalDate.of(ANNEE, 6, 8), LocalDate.of(ANNEE, 6, 12), 2);
         when(mockDispo.disponible(eq(ch101), eq(demande), anyList())).thenReturn(false);
         when(mockDispo.disponible(eq(ch102), eq(demande), anyList())).thenReturn(true);
 
@@ -47,7 +48,7 @@ class RechercheServiceIsoleTest {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 2);
         Chambre ch103 = new Chambre("CH103", 2);
-        Demande demande = new Demande(LocalDate.of(2027, 6, 8), LocalDate.of(2027, 6, 12), 2);
+        Demande demande = new Demande(LocalDate.of(ANNEE, 6, 8), LocalDate.of(ANNEE, 6, 12), 2);
         when(mockDispo.disponible(any(Chambre.class), eq(demande), anyList())).thenReturn(false);
 
         List<Chambre> resultat = service.rechercher(
@@ -61,7 +62,7 @@ class RechercheServiceIsoleTest {
     void demandeInvalide_neSollicitePasDisponibiliteService() {
         Chambre ch101 = new Chambre("CH101", 2);
         Demande demandeInvalide =
-                new Demande(LocalDate.of(2027, 6, 15), LocalDate.of(2027, 6, 10), 2);
+                new Demande(LocalDate.of(ANNEE, 6, 15), LocalDate.of(ANNEE, 6, 10), 2);
 
         List<Chambre> resultat = service.rechercher(
                 List.of(ch101), demandeInvalide, List.of(), mockDispo);
