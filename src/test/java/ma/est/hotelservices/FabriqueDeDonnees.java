@@ -1,7 +1,7 @@
 package ma.est.hotelservices;
 
 /** Constantes partagées par les tests : année des séjours et seuils de volumétrie. */
-public final class DonneesDeTest {
+public final class FabriqueDeDonnees {
     /** Année utilisée pour toutes les dates de séjour des tests. */
     public static final int ANNEE = 2027;
 
@@ -20,7 +20,7 @@ public final class DonneesDeTest {
     /** Capacité utilisée pour les chambres génériques du catalogue volumineux. */
     public static final int CAPACITE_STANDARD = 2;
 
-    private DonneesDeTest() {
+    private FabriqueDeDonnees() {
         // Classe utilitaire : pas d'instanciation.
     }
 }
