@@ -1,6 +1,6 @@
 package ma.est.hotelservices.modele;
 
-import static ma.est.hotelservices.DonneesDeTest.ANNEE;
+import static ma.est.hotelservices.FabriqueDeDonnees.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.time.LocalDate;

@@ -1,11 +1,11 @@
 package ma.est.hotelservices.service;
 
-import static ma.est.hotelservices.DonneesDeTest.ANNEE;
-import static ma.est.hotelservices.DonneesDeTest.CAPACITE_STANDARD;
-import static ma.est.hotelservices.DonneesDeTest.NB_CHAMBRES;
-import static ma.est.hotelservices.DonneesDeTest.NB_CHAMBRES_LIBRES;
-import static ma.est.hotelservices.DonneesDeTest.NB_CHAMBRES_RESERVEES;
-import static ma.est.hotelservices.DonneesDeTest.SEUIL_MS;
+import static ma.est.hotelservices.FabriqueDeDonnees.ANNEE;
+import static ma.est.hotelservices.FabriqueDeDonnees.CAPACITE_STANDARD;
+import static ma.est.hotelservices.FabriqueDeDonnees.NB_CHAMBRES;
+import static ma.est.hotelservices.FabriqueDeDonnees.NB_CHAMBRES_LIBRES;
+import static ma.est.hotelservices.FabriqueDeDonnees.NB_CHAMBRES_RESERVEES;
+import static ma.est.hotelservices.FabriqueDeDonnees.SEUIL_MS;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

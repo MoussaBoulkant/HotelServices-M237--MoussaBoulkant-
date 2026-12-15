@@ -43,9 +43,8 @@ public class RechercheService {
         try {
             return Integer.parseInt(texte);
         } catch (NumberFormatException e) {
-            e.printStackTrace();
-            return 0;
-        }
+    return 0;
+}
     }
 
     /** Vérifie que les chambres, le service et une demande aux dates valides sont fournis. */

@@ -1,6 +1,6 @@
 package ma.est.hotelservices.service;
 
-import static ma.est.hotelservices.DonneesDeTest.ANNEE;
+import static ma.est.hotelservices.FabriqueDeDonnees.ANNEE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
